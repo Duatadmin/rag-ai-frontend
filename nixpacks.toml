@@ -1,0 +1,22 @@
+# Alternative to Dockerfile - Nixpacks configuration for frontend
+# Railway will auto-detect and use this if Dockerfile is not present
+
+[phases.setup]
+# Install Node.js 20 and Caddy
+nixPkgs = ["nodejs_20", "caddy"]
+
+[phases.install]
+# Install npm dependencies
+cmds = ["npm ci"]
+
+[phases.build]
+# Build the React application
+cmds = ["npm run build"]
+
+[start]
+# Serve the built files with Caddy
+cmd = "caddy file-server --root dist --listen :$PORT"
+
+[staticAssets]
+# Specify the directory containing built files
+dir = "dist"
