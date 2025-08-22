@@ -66,20 +66,20 @@ nixpacks.toml
 .claude/
 .bmad-core/
 
-# Lock files (will be regenerated)
-package-lock.json
+# Lock files (keep package-lock.json for npm ci)
+# package-lock.json
 yarn.lock
 pnpm-lock.yaml
 
-# TypeScript config (already in image)
-tsconfig.*.json
+# TypeScript configs - NEEDED for build, don't exclude
+# tsconfig.*.json
 
-# Development configs
-.eslintrc*
-.prettierrc*
-postcss.config.js
-tailwind.config.js
-vite.config.ts
+# Development configs - some are needed for build
+# .eslintrc*
+# .prettierrc*
+# postcss.config.js
+# tailwind.config.js
+# vite.config.ts
 
 # Source maps
 *.map

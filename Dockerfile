@@ -10,8 +10,8 @@ COPY package*.json ./
 # Using npm install instead of npm ci for better compatibility
 RUN npm install
 
-# Copy source code
-COPY . .
+# Copy all project files including TypeScript configs
+COPY . ./
 
 # Build the application with API URL from build arg
 ARG VITE_API_URL
